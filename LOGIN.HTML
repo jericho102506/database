@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Science Laboratory Equipment Tracking System</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#edf2ff;
+      padding:20px;
+    }
+
+    .container{
+      width:1200px;
+      min-height:720px;
+      background:#fff;
+      border-radius:30px;
+      overflow:hidden;
+      display:flex;
+      box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    }
+
+    /* LEFT SIDE */
+
+    .left{
+      width:55%;
+      padding:50px;
+      position:relative;
+      overflow:hidden;
+
+      background:
+      linear-gradient(rgba(20,30,120,0.92), rgba(20,30,120,0.95)),
+      url('https://images.unsplash.com/photo-1532187643603-ba119ca4109e?q=80&w=1600&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      color:white;
+    }
+
+    .left::before{
+      content:'';
+      position:absolute;
+      width:500px;
+      height:500px;
+      background:rgba(255,255,255,0.05);
+      border-radius:50%;
+      bottom:-220px;
+      right:-150px;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:15px;
+      margin-bottom:50px;
+      position:relative;
+      z-index:2;
+    }
+
+    .logo i{
+      font-size:45px;
+      color:#ffd43b;
+    }
+
+    .logo h2{
+      font-size:28px;
+      font-weight:700;
+    }
+
+    .left h1{
+      font-size:48px;
+      line-height:1.3;
+      margin-bottom:20px;
+      position:relative;
+      z-index:2;
+    }
+
+    .yellow-line{
+      width:80px;
+      height:5px;
+      background:#ffd43b;
+      border-radius:20px;
+      margin-bottom:25px;
+      position:relative;
+      z-index:2;
+    }
+
+    .description{
+      font-size:16px;
+      line-height:1.9;
+      color:#e5e5e5;
+      width:90%;
+      margin-bottom:45px;
+      position:relative;
+      z-index:2;
+    }
+
+    /* FEATURES */
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:25px;
+      position:relative;
+      z-index:2;
+    }
+
+    .feature-box{
+      background:rgba(255,255,255,0.10);
+      border:1px solid rgba(255,255,255,0.15);
+      border-radius:25px;
+      padding:30px 20px;
+      text-align:center;
+      backdrop-filter:blur(8px);
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      min-height:220px;
+
+      transition:0.4s;
+      box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .feature-box:hover{
+      transform:translateY(-8px) scale(1.03);
+      background:rgba(255,255,255,0.18);
+    }
+
+    .feature-box i{
+      font-size:50px;
+      color:#ffd43b;
+      margin-bottom:18px;
+    }
+
+    .feature-box h3{
+      font-size:24px;
+      margin-bottom:10px;
+      line-height:1.4;
+    }
+
+    .feature-box p{
+      font-size:14px;
+      color:#e7e7e7;
+      line-height:1.8;
+    }
+
+    /* RIGHT SIDE */
+
+    .right{
+      width:45%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding:40px;
+      background:#ffffff;
+    }
+
+    .login-box{
+      width:100%;
+      max-width:400px;
+    }
+
+    .login-icon{
+      width:100px;
+      height:100px;
+      margin:auto;
+      border-radius:50%;
+      background:#eef2ff;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      margin-bottom:25px;
+      animation:float 3s ease-in-out infinite;
+    }
+
+    .login-icon i{
+      font-size:45px;
+      color:#3949db;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-8px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    .login-box h1{
+      text-align:center;
+      color:#1f2d5a;
+      margin-bottom:10px;
+      font-size:36px;
+    }
+
+    .subtitle{
+      text-align:center;
+      color:#777;
+      margin-bottom:35px;
+    }
+
+    /* INPUTS */
+
+    .input-box{
+      position:relative;
+      margin-bottom:22px;
+    }
+
+    .input-box .left-icon{
+      position:absolute;
+      top:18px;
+      left:18px;
+      color:#777;
+      font-size:17px;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:16px 50px 16px 50px;
+      border:1px solid #dcdcdc;
+      border-radius:16px;
+      outline:none;
+      font-size:15px;
+      transition:0.3s;
+      background:#fafafa;
+    }
+
+    .input-box input:hover{
+      border-color:#5b6bff;
+    }
+
+    .input-box input:focus{
+      border-color:#3949db;
+      box-shadow:0 0 10px rgba(57,73,219,0.2);
+      background:white;
+    }
+
+    /* PASSWORD EYE ICON */
+
+    .toggle-password{
+      position:absolute;
+      right:18px;
+      top:50%;
+      transform:translateY(-50%);
+      cursor:pointer;
+      color:#777;
+      transition:0.3s;
+      font-size:18px;
+    }
+
+    .toggle-password:hover{
+      color:#3949db;
+      transform:translateY(-50%) scale(1.15);
+    }
+
+    .toggle-password:active{
+      transform:translateY(-50%) scale(0.95);
+    }
+
+    /* OPTIONS */
+
+    .options{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:28px;
+      font-size:14px;
+    }
+
+    .options a{
+      color:#3949db;
+      text-decoration:none;
+      font-weight:500;
+      transition:0.3s;
+    }
+
+    .options a:hover{
+      color:#1f2d5a;
+    }
+
+    /* BUTTON */
+
+    .login-btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:16px;
+      background:linear-gradient(to right,#3949db,#5b6bff);
+      color:white;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 10px 20px rgba(57,73,219,0.25);
+    }
+
+    .login-btn:hover{
+      transform:scale(1.02);
+      box-shadow:0 15px 30px rgba(57,73,219,0.35);
+    }
+
+    .login-btn:active{
+      transform:scale(0.98);
+    }
+
+    /* BOTTOM */
+
+    .bottom-text{
+      text-align:center;
+      margin-top:28px;
+      color:#666;
+      font-size:14px;
+    }
+
+    .bottom-text a{
+      color:#3949db;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    .bottom-text a:hover{
+      text-decoration:underline;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:1000px){
+
+      .container{
+        flex-direction:column;
+      }
+
+      .left,
+      .right{
+        width:100%;
+      }
+
+      .left{
+        padding:40px 30px;
+      }
+
+      .left h1{
+        font-size:38px;
+      }
+
+      .features{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="left">
+
+      <div class="logo">
+        <i class="fa-solid fa-flask-vial"></i>
+        <h2>National University</h2>
+      </div>
+
+      <h1>
+        Science Laboratory <br>
+        Equipment Tracking <br>
+        and Management System
+      </h1>
+
+      <div class="yellow-line"></div>
+
+      <p class="description">
+        Efficiently manage, track, and monitor laboratory equipment
+        and inventory. Streamline bookings, returns, and reports
+        in one modern and easy-to-use system.
+      </p>
+
+      <!-- FEATURES -->
+
+      <div class="features">
+
+        <div class="feature-box">
+          <i class="fa-solid fa-microscope"></i>
+          <h3>Track Equipment</h3>
+          <p>
+            Monitor laboratory tools and devices easily.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>Manage Bookings</h3>
+          <p>
+            Handle reservations and laboratory schedules.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <i class="fa-solid fa-bell"></i>
+          <h3>Get Alerts</h3>
+          <p>
+            Receive low stock and overdue notifications.
+          </p>
+        </div>
+
+        <div class="feature-box">
+          <i class="fa-solid fa-chart-column"></i>
+          <h3>Generate Reports</h3>
+          <p>
+            Create inventory and laboratory reports.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="right">
+
+      <div class="login-box">
+
+        <div class="login-icon">
+          <i class="fa-solid fa-flask"></i>
+        </div>
+
+        <h1>Welcome Back!</h1>
+
+        <p class="subtitle">
+          Sign in to continue to your account
+        </p>
+
+        <form>
+
+          <!-- USERNAME -->
+
+          <div class="input-box">
+
+            <i class="fa-solid fa-user left-icon"></i>
+
+            <input 
+              type="text" 
+              placeholder="Enter your username" 
+              required
+            >
+
+          </div>
+
+          <!-- PASSWORD -->
+
+          <div class="input-box">
+
+            <i class="fa-solid fa-lock left-icon"></i>
+
+            <input 
+              type="password" 
+              id="password"
+              placeholder="Enter your password" 
+              required
+            >
+
+            <!-- SHOW/HIDE -->
+
+            <i 
+              class="fa-solid fa-eye-slash toggle-password" 
+              id="togglePassword">
+            </i>
+
+          </div>
+
+          <!-- OPTIONS -->
+
+          <div class="options">
+
+            <label>
+              <input type="checkbox">
+              Remember me
+            </label>
+
+            <a href="#">Forgot password?</a>
+
+          </div>
+
+          <!-- BUTTON -->
+
+          <button type="submit" class="login-btn">
+            Sign In
+          </button>
+
+        </form>
+
+        <div class="bottom-text">
+          Don’t have an account?
+          <a href="#">Contact Administrator</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- PASSWORD SHOW/HIDE SCRIPT -->
+
+  <script>
+
+    const togglePassword = document.getElementById("togglePassword");
+    const password = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function(){
+
+      // CHANGE INPUT TYPE
+
+      const type = password.getAttribute("type") === "password"
+        ? "text"
+        : "password";
+
+      password.setAttribute("type", type);
+
+      // CHANGE ICON
+
+      this.classList.toggle("fa-eye");
+      this.classList.toggle("fa-eye-slash");
+
+    });
+
+  </script>
+
+</body>
+</html>

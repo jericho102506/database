@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>About Us - NATIONAL UNIVERSITY</title>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#ececec;
+overflow-x:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+width:100%;
+height:100px;
+background:#f1d22b;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+border-bottom:4px solid #111;
+}
+
+.nav-left{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.menu-icon{
+font-size:35px;
+color:#222;
+cursor:pointer;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+width:65px;
+height:65px;
+}
+
+.logo h1{
+font-size:42px;
+color:#333;
+font-weight:700;
+}
+
+.settings{
+font-size:40px;
+color:#222;
+cursor:pointer;
+}
+
+/* ================= MAIN ================= */
+
+.main-container{
+display:flex;
+min-height:calc(100vh - 100px);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+width:240px;
+background:#f1d22b;
+padding-top:30px;
+border-right:4px solid #111;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+margin:10px 0;
+}
+
+.sidebar ul li a{
+display:flex;
+align-items:center;
+gap:18px;
+padding:18px 25px;
+text-decoration:none;
+font-size:22px;
+font-weight:500;
+color:#444;
+transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+background:white;
+border-radius:0 20px 20px 0;
+transform:translateX(8px);
+}
+
+.sidebar ul li a i{
+font-size:26px;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+flex:1;
+padding:40px;
+}
+
+.content h1{
+font-size:60px;
+color:#444;
+margin-bottom:15px;
+}
+
+.main-description{
+font-size:18px;
+color:#555;
+margin-bottom:40px;
+line-height:1.9;
+text-align:justify;
+}
+
+/* ================= TEAM CONTAINER ================= */
+
+.team-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+gap:35px;
+}
+
+/* ================= TEAM CARD ================= */
+
+.team-card{
+background:white;
+border-radius:35px;
+padding:50px 35px;
+text-align:center;
+position:relative;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+transition:0.3s;
+min-height:620px;
+
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:flex-start;
+}
+
+.team-card:hover{
+transform:translateY(-10px);
+}
+
+.team-card::before{
+content:'';
+position:absolute;
+width:260px;
+height:260px;
+background:#f1d22b;
+border-radius:50%;
+top:-120px;
+right:-100px;
+opacity:0.25;
+}
+
+/* ================= PROFILE IMAGE ================= */
+
+.profile-img{
+width:190px;
+height:190px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid #f1d22b;
+margin-bottom:30px;
+background:#ddd;
+display:block;
+z-index:1;
+box-shadow:0 5px 15px rgba(0,0,0,0.15);
+}
+
+/* ================= NAME ================= */
+
+.team-card h2{
+font-size:34px;
+color:#333;
+margin-bottom:10px;
+font-weight:700;
+z-index:1;
+}
+
+/* ================= COURSE ================= */
+
+.course{
+font-size:22px;
+font-weight:600;
+color:#666;
+margin-bottom:25px;
+z-index:1;
+}
+
+/* ================= DESCRIPTION ================= */
+
+.description{
+font-size:18px;
+line-height:2;
+color:#555;
+text-align:justify;
+text-justify:inter-word;
+max-width:95%;
+z-index:1;
+}
+
+/* ================= FOOTER ================= */
+
+.footer-box{
+margin-top:60px;
+background:white;
+padding:45px;
+border-radius:30px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.footer-box h2{
+font-size:40px;
+color:#333;
+margin-bottom:20px;
+}
+
+.footer-box p{
+font-size:18px;
+line-height:2;
+color:#555;
+text-align:justify;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+.sidebar{
+width:90px;
+}
+
+.sidebar ul li a span{
+display:none;
+}
+
+.sidebar ul li a{
+justify-content:center;
+}
+
+.logo h1{
+font-size:25px;
+}
+
+.content h1{
+font-size:40px;
+}
+
+}
+
+@media(max-width:768px){
+
+.team-card{
+min-height:auto;
+}
+
+.content{
+padding:20px;
+}
+
+.content h1{
+font-size:35px;
+}
+
+.profile-img{
+width:160px;
+height:160px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+<div class="nav-left">
+
+<i class="fa-solid fa-bars menu-icon"></i>
+
+<div class="logo">
+
+<!-- NU LOGO -->
+<img src="c:\Users\jericho vince garcia\Pictures\Screenshots\Screenshot 2026-05-18 133248.png" alt="NU Logo">
+
+<h1>NATIONAL UNIVERSITY</h1>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-gear settings"></i>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main-container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+<ul>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-house"></i>
+<span>Dashboard</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-user"></i>
+<span>User</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-flask"></i>
+<span>Laboratory</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span>Log out</span>
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- ================= CONTENT ================= -->
+
+<div class="content">
+
+<h1>About Us</h1>
+
+<p class="main-description">
+
+The Nursing Laboratory Equipment Tracking and Management System was developed by BSIT-MWA students from National University. 
+This project aims to provide an organized and efficient way of monitoring nursing laboratory equipment, schedules, reports, inventory management, and student laboratory activities.
+
+The system was developed using HTML, CSS, and JavaScript to create a responsive, modern, and user-friendly interface suitable for academic laboratory management.
+
+</p>
+
+<!-- ================= TEAM MEMBERS ================= -->
+
+<div class="team-container">
+
+<!-- MEMBER 1 -->
+
+<div class="team-card">
+
+<img src="jeko.jpg" class="profile-img" >
+
+<h2>Jericho Vince A. Garcia</h2>
+
+<div class="course">
+BSIT-MWA
+</div>
+
+<div class="description">
+
+Responsible for developing the user interface design and assisting in the overall HTML and CSS coding structure of the project. 
+Contributed to improving the appearance, layout, and usability of the Nursing Laboratory Equipment Management System.
+
+</div>
+
+</div>
+
+<!-- MEMBER 2 -->
+
+<div class="team-card">
+
+<img src="jason.jpg" class="profile-img" >
+
+<h2>Jason Kent Isaac</h2>
+
+<div class="course">
+BSIT-MWA
+</div>
+
+<div class="description">
+
+Contributed to the planning and conceptualization of the dashboard layout and overall system structure. 
+Helped organize the design flow, functionality, and interface arrangement of the project.
+
+</div>
+
+</div>
+
+<!-- MEMBER 3 -->
+
+<div class="team-card">
+
+<img src="vinz.jpg" class="profile-img" >
+
+<h2>Angelo Vinz Vicente</h2>
+
+<div class="course">
+BSIT-MWA
+</div>
+
+<div class="description">
+
+Participated in creating and improving the HTML and CSS interface of the project. 
+Assisted in designing different pages and improving the visual appearance and responsiveness of the system.
+
+</div>
+
+</div>
+
+<!-- MEMBER 4 -->
+
+<div class="team-card">
+
+<img src="c:\Users\jericho vince garcia\Pictures\Screenshots\Screenshot 2026-05-23 153707.png" class="profile-img" >
+
+<h2>Freddie Paguirigan</h2>
+
+<div class="course">
+BSIT-MWA
+</div>
+
+<div class="description">
+
+Helped contribute important ideas and suggestions during the development of the project. 
+Assisted the team in improving the system concept, project organization, and design planning for the Nursing Laboratory Management System.
+
+</div>
+
+</div>
+
+<!-- MEMBER 5 -->
+
+<div class="team-card">
+
+<img src="uy.jpg" class="profile-img" >
+
+<h2>Angelo Pey Uy</h2>
+
+<div class="course">
+BSIT-MWA
+</div>
+
+<div class="description">
+
+Provided assistance during the development of the project and supported the team in completing system requirements, interface improvements, testing, and overall project organization.
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<div class="footer-box">
+
+<h2>Project Overview</h2>
+
+<p>
+
+The Nursing Laboratory Equipment Tracking and Management System was created to improve the monitoring and management of nursing laboratory equipment inside the academic environment.
+
+The project includes features such as equipment tracking, inventory management, booking schedules, laboratory status monitoring, and report generation to ensure proper organization and accessibility of laboratory resources.
+
+Through collaboration, creativity, and technical skills, the team successfully developed a responsive and functional system that supports modern laboratory management practices for nursing students and faculty members.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

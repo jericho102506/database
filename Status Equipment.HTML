@@ -1,0 +1,796 @@
+```html id="nu89sk"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Nursing Equipment Status</title>
+
+<!-- GOOGLE FONT -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#ececec;
+overflow:hidden;
+}
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+width:100%;
+height:100px;
+background:#f1d22b;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 40px;
+border-bottom:4px solid #111;
+}
+
+.nav-left{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.menu-icon{
+font-size:35px;
+cursor:pointer;
+color:#222;
+transition:0.3s;
+}
+
+.menu-icon:hover{
+transform:scale(1.1);
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:15px;
+}
+
+.logo img{
+width:65px;
+height:65px;
+}
+
+.logo h1{
+font-size:40px;
+font-weight:700;
+color:#333;
+}
+
+.settings{
+font-size:40px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.settings:hover{
+transform:rotate(90deg);
+}
+
+/* ================= MAIN ================= */
+
+.main-container{
+display:flex;
+height:calc(100vh - 100px);
+}
+
+/* ================= SIDEBAR ================= */
+
+.sidebar{
+width:240px;
+background:#f1d22b;
+padding-top:30px;
+border-right:4px solid #111;
+}
+
+.sidebar ul{
+list-style:none;
+}
+
+.sidebar ul li{
+margin:10px 0;
+}
+
+.sidebar ul li a{
+display:flex;
+align-items:center;
+gap:18px;
+padding:18px 25px;
+text-decoration:none;
+font-size:22px;
+font-weight:500;
+color:#444;
+transition:0.3s;
+}
+
+.sidebar ul li a:hover{
+background:white;
+border-radius:0 20px 20px 0;
+transform:translateX(8px);
+}
+
+.sidebar ul li a i{
+font-size:26px;
+}
+
+/* ================= CONTENT ================= */
+
+.content{
+flex:1;
+padding:35px;
+overflow-y:auto;
+}
+
+.content h1{
+font-size:55px;
+color:#444;
+margin-bottom:30px;
+}
+
+/* ================= CARDS ================= */
+
+.card-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:25px;
+margin-bottom:35px;
+}
+
+.card{
+background:#f1d22b;
+border-radius:35px;
+padding:40px 30px;
+position:relative;
+overflow:hidden;
+text-align:center;
+transition:0.3s;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card::before{
+content:'';
+position:absolute;
+width:220px;
+height:220px;
+background:rgba(255,255,255,0.18);
+border-radius:50%;
+top:-80px;
+right:-80px;
+}
+
+.card i{
+font-size:75px;
+color:#444;
+margin-bottom:25px;
+position:relative;
+z-index:1;
+}
+
+.card h2{
+font-size:36px;
+color:#333;
+margin-bottom:15px;
+position:relative;
+z-index:1;
+}
+
+.card p{
+font-size:18px;
+line-height:1.7;
+color:#444;
+position:relative;
+z-index:1;
+}
+
+/* ================= STATUS BOX ================= */
+
+.status-box{
+background:white;
+padding:30px;
+border-radius:25px;
+box-shadow:0 10px 20px rgba(0,0,0,0.08);
+}
+
+/* ================= TOP BAR ================= */
+
+.top-bar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:25px;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.search-box{
+position:relative;
+}
+
+.search-box input{
+padding:14px 15px 14px 45px;
+width:320px;
+border:1px solid #ccc;
+border-radius:12px;
+outline:none;
+font-size:15px;
+}
+
+.search-box i{
+position:absolute;
+left:15px;
+top:16px;
+color:#777;
+}
+
+.add-btn{
+padding:14px 24px;
+background:#003cff;
+color:white;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.add-btn:hover{
+background:#0026a3;
+transform:scale(1.05);
+}
+
+/* ================= TABLE ================= */
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+thead{
+background:#f5f5f5;
+}
+
+thead th{
+padding:18px;
+text-align:left;
+font-size:15px;
+color:#444;
+}
+
+tbody td{
+padding:18px;
+border-bottom:1px solid #eee;
+font-size:14px;
+color:#555;
+}
+
+tbody tr:hover{
+background:#fafafa;
+}
+
+/* ================= STATUS ================= */
+
+.status{
+padding:7px 15px;
+border-radius:20px;
+font-size:13px;
+font-weight:600;
+}
+
+.available{
+background:#dcffe3;
+color:#18a63d;
+}
+
+.maintenance{
+background:#fff5d7;
+color:#ff9900;
+}
+
+.damaged{
+background:#ffe5e5;
+color:#ff2d2d;
+}
+
+/* ================= ACTIONS ================= */
+
+.actions{
+display:flex;
+gap:10px;
+}
+
+.edit-btn,
+.delete-btn{
+width:35px;
+height:35px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.edit-btn{
+background:#eef3ff;
+color:#245cff;
+}
+
+.delete-btn{
+background:#ffe9e9;
+color:#ff2d2d;
+}
+
+.edit-btn:hover,
+.delete-btn:hover{
+transform:scale(1.1);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1000px){
+
+.sidebar{
+width:90px;
+}
+
+.sidebar ul li a span{
+display:none;
+}
+
+.sidebar ul li a{
+justify-content:center;
+}
+
+.logo h1{
+font-size:25px;
+}
+
+.content h1{
+font-size:40px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<div class="navbar">
+
+<div class="nav-left">
+
+<i class="fa-solid fa-bars menu-icon"></i>
+
+<div class="logo">
+
+<img src="c:\Users\jericho vince garcia\Pictures\Screenshots\Screenshot 2026-05-18 133248.png" alt="NU Logo">
+
+<h1>NATIONAL UNIVERSITY</h1>
+
+</div>
+
+</div>
+
+<i class="fa-solid fa-gear settings"></i>
+
+</div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main-container">
+
+<!-- ================= SIDEBAR ================= -->
+
+<div class="sidebar">
+
+<ul>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-house"></i>
+<span>Dashboard</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-user"></i>
+<span>User</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-flask"></i>
+<span>Laboratory</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-gear"></i>
+<span>Settings</span>
+</a>
+</li>
+
+<li>
+<a href="#">
+<i class="fa-solid fa-right-from-bracket"></i>
+<span>Log out</span>
+</a>
+</li>
+
+</ul>
+
+</div>
+
+<!-- ================= CONTENT ================= -->
+
+<div class="content">
+
+<h1>Nursing Equipment Status</h1>
+
+<!-- ================= CARDS ================= -->
+
+<div class="card-container">
+
+<div class="card">
+
+<i class="fa-solid fa-heart-pulse"></i>
+
+<h2>Equipment Status</h2>
+
+<p>
+Monitor nursing laboratory equipment condition and maintenance records.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-circle-info"></i>
+
+<h2>About System</h2>
+
+<p>
+Manage all nursing equipment, laboratory usage, and medical inventory easily.
+</p>
+
+</div>
+
+<div class="card">
+
+<i class="fa-solid fa-kit-medical"></i>
+
+<h2>Medical Inventory</h2>
+
+<p>
+Track available medical tools, syringes, thermometers, and patient care equipment.
+</p>
+
+</div>
+
+</div>
+
+<!-- ================= TABLE ================= -->
+
+<div class="status-box">
+
+<div class="top-bar">
+
+<div class="search-box">
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+<input type="text" placeholder="Search nursing equipment...">
+
+</div>
+
+<button class="add-btn" onclick="addEquipment()">
+
+<i class="fa-solid fa-plus"></i>
+
+Add Equipment
+
+</button>
+
+</div>
+
+<table id="equipmentTable">
+
+<thead>
+
+<tr>
+
+<th>Equipment</th>
+<th>Laboratory Room</th>
+<th>Condition</th>
+<th>Last Checked</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tableBody">
+
+<tr>
+
+<td>Stethoscope</td>
+<td>Nursing Lab A</td>
+<td>Working Properly</td>
+<td>May 25, 2026</td>
+
+<td>
+<span class="status available">
+Available
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Wheelchair</td>
+<td>Nursing Lab B</td>
+<td>Needs Cleaning</td>
+<td>May 24, 2026</td>
+
+<td>
+<span class="status maintenance">
+Maintenance
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>BP Apparatus</td>
+<td>Nursing Lab A</td>
+<td>Working Properly</td>
+<td>May 23, 2026</td>
+
+<td>
+<span class="status available">
+Available
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Thermometer</td>
+<td>Nursing Lab C</td>
+<td>Broken Sensor</td>
+<td>May 22, 2026</td>
+
+<td>
+<span class="status damaged">
+Damaged
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Patient Bed</td>
+<td>Nursing Lab B</td>
+<td>Working Properly</td>
+<td>May 25, 2026</td>
+
+<td>
+<span class="status available">
+Available
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+<tr>
+
+<td>Syringe Set</td>
+<td>Nursing Lab C</td>
+<td>Low Supply</td>
+<td>May 24, 2026</td>
+
+<td>
+<span class="status maintenance">
+Maintenance
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+function addEquipment(){
+
+let table = document.getElementById("tableBody");
+
+let row = table.insertRow();
+
+row.innerHTML = `
+
+<td>Oxygen Tank</td>
+<td>Nursing Lab D</td>
+<td>New Equipment</td>
+<td>May 26, 2026</td>
+
+<td>
+<span class="status available">
+Available
+</span>
+</td>
+
+<td>
+
+<div class="actions">
+
+<button class="edit-btn">
+<i class="fa-solid fa-pen"></i>
+</button>
+
+<button class="delete-btn" onclick="deleteRow(this)">
+<i class="fa-solid fa-trash"></i>
+</button>
+
+</div>
+
+</td>
+
+`;
+
+}
+
+function deleteRow(button){
+
+let row = button.parentElement.parentElement.parentElement;
+
+row.remove();
+
+}
+
+</script>
+
+</body>
+</html>
+```
